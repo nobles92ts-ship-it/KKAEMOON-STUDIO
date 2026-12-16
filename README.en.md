@@ -26,3 +26,9 @@ The example uses a temporary Git project to run an owner handoff, an independent
 Default routing uses Claude Code Opus for the director and independent visual verification, Codex for implementation and independent headless verification, and Gemini for public reference research. Use equivalent roles with your available providers. Start with one owner and increase concurrency only within the available file and machine resource limits.
 
 The tools handle one machine's reservation ledger, artifact integrity, screenshot and play-log review, and regression records. Use your agent tools for dispatch and your project's runner for builds and tests.
+
+## Pixling case study
+
+[![See Pixling’s workflow and the studio system review](docs/pixling-flow-en.png)](docs/studio-review.en.md)
+
+[See Pixling’s workflow and the studio system review](docs/studio-review.en.md)
