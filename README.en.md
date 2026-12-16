@@ -2,7 +2,7 @@
 
 A game production system for a human lead and AI agents. One director owns each game's board, one owner implements each card, and a fresh verifier checks the integrated build against observable acceptance criteria.
 
-[한국어 가이드](README.md) · [Operations manual (Korean)](OPERATIONS.md)
+[한국어 가이드](README.md) · [Operations manual (Korean)](OPERATIONS.md) · [Full development, QA, and CI/CD guide](docs/studio-review.en.md#full-cicd-from-development-to-release)
 
 ## Start here
 

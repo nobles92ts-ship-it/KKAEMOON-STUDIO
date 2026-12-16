@@ -2,7 +2,7 @@
 
 한 사람이 방향을 정하고 여러 AI 에이전트와 게임을 만드는 운영 시스템입니다. 게임마다 디렉터 한 명이 보드를 관리합니다. 기능 오너가 카드 한 장을 끝까지 구현하고, 별도 검증 세션이 통합판에서 합격 조건과 증거를 대조합니다.
 
-[English guide](README.en.md) · [운영 매뉴얼](OPERATIONS.md)
+[English guide](README.en.md) · [운영 매뉴얼](OPERATIONS.md) · [전체 개발·QA·CI/CD 가이드](docs/studio-review.ko.md#전체-cicd-개발에서-공개까지)
 
 ## 시작하기
 
