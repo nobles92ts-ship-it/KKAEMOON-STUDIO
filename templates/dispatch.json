@@ -1,0 +1,20 @@
+{
+  "card": "batch-1/card-1",
+  "revision": 1,
+  "attempt": 1,
+  "actor": "codex-owner-1",
+  "role": "owner",
+  "epoch": "REPLACE_WITH_CURRENT_EPOCH",
+  "pins": {
+    "source": "REPLACE_WITH_FULL_HEAD",
+    "assets": "none",
+    "criteria": "REPLACE_WITH_SHA256"
+  },
+  "scopes": [
+    "src/feature.py",
+    "evidence/card-1-owner-r1-a1.md"
+  ],
+  "resources": [
+    "owner"
+  ]
+}
