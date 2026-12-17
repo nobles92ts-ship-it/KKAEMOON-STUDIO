@@ -1,6 +1,6 @@
 # Stage guide — who does what
 
-The shared release process for every game except the original Pixling. The figures are in the [README](../README.en.md#the-system-at-a-glance).
+The shared release process for every game except the original Pixling. The figures are in the [README](../README.md#the-system-at-a-glance).
 
 Columns are roles and rows are release stages. A filled cell is what that role does at that stage; an empty cell (—) means nothing to do. Open a stage below the table to see when it starts, what it takes to pass, where it goes back to, and a worked example using a “save and continue” feature.
 

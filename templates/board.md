@@ -1,6 +1,6 @@
 # Studio board
 
-> 디렉터: <director ID>
+> Director: <director ID>
 
 - Epoch:
 - Main Git commit / assets:

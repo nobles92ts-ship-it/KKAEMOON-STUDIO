@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""문스튜디오 크기 게이트 — 보드 · 핸드오프가 다시 불어나면 운다.
+"""KKAEMOON-STUDIO size gate: fails when the board or handoff grows too large again.
 
-    python scripts/studio_size_gate.py <보드 md> [<HANDOFF md>]
+    python scripts/studio_size_gate.py <board md> [<HANDOFF md>]
 
-rc 0 = 통과 · 1 = 넘음 · 2 = 파일 없음. 디렉터가 묶음 시작과 마무리에 실행한다.
-넘으면 끝난 묶음을 cards\\보드_<묶음>_접음.md 로 옮긴다. 자르지 않는다.
+rc 0 = pass · 1 = over the limit · 2 = file missing. The director runs it at the start and end of each batch.
+When over the limit, move finished batches to cards\\board_<batch>_archived.md. Do not truncate.
 
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 
 BOARD_MAX = 40 * 1024
 HANDOFF_MAX = 60 * 1024
-#: 보드 «디렉터:» 줄이 이 줄 안에 있어야 한다 — 세션이 처음 읽는 자리
+#: The board's «Director:» line must sit within this many lines, where a session reads first
 DIRECTOR_LINE_MAX = 12
 
 
@@ -22,20 +22,20 @@ def check_board(p: Path) -> list[str]:
     raw = p.read_bytes()
     bad = []
     if len(raw) > BOARD_MAX:
-        bad.append(f"보드 {len(raw) // 1024}KB > {BOARD_MAX // 1024}KB — 끝난 묶음을 cards\\보드_<묶음>_접음.md 로")
+        bad.append(f"board {len(raw) // 1024}KB > {BOARD_MAX // 1024}KB — move finished batches to cards\\board_<batch>_archived.md")
     lines = raw.decode("utf-8", "replace").splitlines()
-    at = next((i for i, l in enumerate(lines, 1) if l.startswith("> 디렉터:")), None)
+    at = next((i for i, l in enumerate(lines, 1) if l.startswith("> Director:")), None)
     if at is None:
-        bad.append("보드 «> 디렉터:» 줄이 없다")
+        bad.append("board has no «> Director:» line")
     elif at > DIRECTOR_LINE_MAX:
-        bad.append(f"보드 «> 디렉터:» 줄이 {at}번째 > {DIRECTOR_LINE_MAX} — 맨 위로")
+        bad.append(f"board «> Director:» line is at line {at} > {DIRECTOR_LINE_MAX} — move it to the top")
     return bad
 
 
 def check_handoff(p: Path) -> list[str]:
     n = p.stat().st_size
     if n > HANDOFF_MAX:
-        return [f"HANDOFF {n // 1024}KB > {HANDOFF_MAX // 1024}KB — 지난 기록은 역사 파일로"]
+        return [f"HANDOFF {n // 1024}KB > {HANDOFF_MAX // 1024}KB — move past records to a history file"]
     return []
 
 
@@ -46,15 +46,15 @@ def main(argv: list[str]) -> int:
     paths = [Path(a) for a in argv[1:]]
     for p in paths:
         if not p.is_file():
-            print(f"없음: {p}")
+            print(f"missing: {p}")
             return 2
     bad = check_board(paths[0])
     if len(paths) > 1:
         bad += check_handoff(paths[1])
     for b in bad:
-        print("넘음 ·", b)
+        print("over ·", b)
     if not bad:
-        print("통과 ·", " · ".join(f"{p.name} {p.stat().st_size // 1024}KB" for p in paths))
+        print("pass ·", " · ".join(f"{p.name} {p.stat().st_size // 1024}KB" for p in paths))
     return 1 if bad else 0
 
 

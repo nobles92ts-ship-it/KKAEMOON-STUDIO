@@ -227,7 +227,7 @@ class GuardTests(unittest.TestCase):
         for resource in ("performance", "cpu-test"):
             with self.subTest(resource=resource), self.assertRaises(GuardError):
                 self.guard.acquire(other, req, [resource])
-        self.guard.acquire(other, req, ["screen"])            # 10-29 a: 화면 검사는 cpu-test 와 같이 돈다
+        self.guard.acquire(other, req, ["screen"])            # screen checks run alongside cpu-test
         self.guard.release(other, req, ["screen"], True)
         self.guard.release(self.project, self.contract, ["cpu-test"], True)
         self.guard.acquire(other, req, ["screen", "performance"])
@@ -353,13 +353,13 @@ class GuardTests(unittest.TestCase):
             capture_output=True, text=True, encoding="utf-8", timeout=15)
         self.assertEqual(result.returncode, 0)
         self.assertEqual(json.loads(result.stdout)["director"], "director-1")
-        other = self.root / "게임_🚀"
+        other = self.root / "game_café_🚀"
         other.mkdir()
         result = subprocess.run([sys.executable, str(SCRIPTS / "studio_guard.py"), "init",
-            "--runtime-dir", str(self.runtime), "--project", str(other), "--director", "감독_🚀"],
+            "--runtime-dir", str(self.runtime), "--project", str(other), "--director", "director_café_🚀"],
             capture_output=True, text=True, encoding="utf-8", timeout=15)
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(json.loads(result.stdout)["director"], "감독_🚀")
+        self.assertEqual(json.loads(result.stdout)["director"], "director_café_🚀")
 
 
 class SharedLedgerTests(unittest.TestCase):
@@ -400,7 +400,7 @@ class SharedLedgerTests(unittest.TestCase):
                 self.assertTrue(guard.init(second, "director-b")["created"])
         linked = self.project / "_no_sync" / "wt"
         linked.mkdir()
-        (linked / ".git").write_text("gitdir: elsewhere", encoding="utf-8")   # 작업 사본은 같은 게임
+        (linked / ".git").write_text("gitdir: elsewhere", encoding="utf-8")   # a worktree belongs to the same game
         guard = Guard(self.shared)
         guard.init(self.project, "director-a")
         with self.assertRaisesRegex(GuardError, "same game"):

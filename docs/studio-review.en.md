@@ -2,7 +2,7 @@
 
 Pixling shows how an AI feature owner, an independent verifier, and a person playing the game hand work to one another. On December 14, the studio review compared real submissions, dispatch records, and play evidence. It tightened the checks that catch missing observations and changed reports before an item moves forward.
 
-[Pixling game page](https://aitryed.com/en/built/moon-studio/pixling/) · [한국어](studio-review.ko.md)
+[Pixling game page](https://aitryed.com/en/built/moon-studio/pixling/)
 
 [Jump to the full development, QA, and release flow](#full-cicd-from-development-to-release)
 
@@ -110,4 +110,4 @@ The public repository supplies local tools, templates, and an example for practi
 
 ## Try it on your project
 
-The public kit ships the card, dispatch, evidence, and regression workflow with runnable tools and an example. Copy the board and card templates and start with one criterion you can observe in your game. [Operations manual](../OPERATIONS.md) · [First-card guide](../README.en.md#start-here) · [Pixling public releases](https://github.com/nobles92ts-ship-it/pixling-download/releases)
+The public kit ships the card, dispatch, evidence, and regression workflow with runnable tools and an example. Copy the board and card templates and start with one criterion you can observe in your game. [Operations manual](../OPERATIONS.md) · [First-card guide](../README.md#start-here) · [Pixling public releases](https://github.com/nobles92ts-ship-it/pixling-download/releases)

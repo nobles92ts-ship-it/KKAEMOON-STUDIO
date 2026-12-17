@@ -55,7 +55,7 @@ def analyze(path):
             previous = step
             n += 1
             reason = str(row.get("stuck") or "").lower()
-            if any(x in reason for x in ("timeout", "timed out", "응답 없음", "ssh", "판단 형식 오류")):
+            if any(x in reason for x in ("timeout", "timed out", "no response", "ssh", "invalid verdict format")):
                 flags["transport_or_model"] += 1
                 start = None
                 recent.clear()
