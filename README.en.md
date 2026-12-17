@@ -23,9 +23,21 @@ The example uses a temporary Git project to run an owner handoff, an independent
 4. The owner implements in a separate Git worktree, tests, and submits. The director checks the submission, integrates it and opens a new verifier contract pinned to the integrated commit. The verifier runs the checks and reports observations with evidence.
 5. The director reviews the product verdict and closes the card. Record subsequent defects as regression checks. For releases, promote Dev → Stg → Live Mirror → Live with an explicit human approval for the public release.
 
-Default routing uses Claude Code Opus for the director and independent visual verification, Codex for implementation and independent headless verification, and Gemini for public reference research. Use equivalent roles with your available providers. Start with one owner and increase concurrency only within the available file and machine resource limits.
+Default routing uses Claude Opus 5.5 for the director, Codex gpt-6.2-sol as the build owner (Claude Opus only when needed; art goes from a Claude draft to Codex), a fresh Claude Opus session for visual verification, a separate Codex session for headless verification, and Gemini for public reference research. Use equivalent roles with your available providers. Start with one owner and increase concurrency only within the available file and machine resource limits.
 
 The tools handle one machine's reservation ledger, artifact integrity, screenshot and play-log review, and regression records. Use your agent tools for dispatch and your project's runner for builds and tests.
+
+## The system at a glance
+
+The pipeline and the AI on each step. The bottom row is the hotfix path.
+
+[![Pipeline × AI roles](docs/studio-pipeline-en.png)](docs/studio-pipeline-en.png)
+
+The same flow split by role. The label on each arrow is what gets handed to the next role.
+
+[![System flow by role](docs/studio-system-en.png)](docs/studio-system-en.png)
+
+[See who does what at each stage](docs/pipeline-steps.en.md)
 
 ## Pixling case study
 
